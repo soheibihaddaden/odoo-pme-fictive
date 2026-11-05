@@ -1,0 +1,8 @@
+# Secrets locaux (mot de passe PostgreSQL, clé API Odoo)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

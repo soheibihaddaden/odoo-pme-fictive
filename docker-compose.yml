@@ -1,0 +1,68 @@
+# =============================================================================
+# docker-compose.yml : lance Odoo 19 Community et sa base PostgreSQL.
+# Commande : docker compose up -d   (voir scripts/init.sh pour la 1re installation)
+# =============================================================================
+
+# Liste des conteneurs (services) à lancer.
+services:
+  # --- Service 1 : la base de données PostgreSQL -----------------------------
+  db:
+    # Image officielle PostgreSQL 17, version "alpine" (légère).
+    image: postgres:17-alpine
+    # Redémarre automatiquement le conteneur s'il s'arrête (sauf arrêt manuel).
+    restart: unless-stopped
+    # Variables d'environnement lues par l'image PostgreSQL au premier démarrage.
+    environment:
+      # Utilisateur PostgreSQL qu'Odoo utilisera.
+      POSTGRES_USER: odoo
+      # Son mot de passe, lu dans le fichier .env (jamais écrit en dur ici).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      # Base créée par défaut. Odoo crée ensuite SA base ("infomat") lui-même.
+      POSTGRES_DB: postgres
+    # Volume nommé : les données survivent à un "docker compose down".
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # Test de santé : Odoo ne démarre que quand PostgreSQL répond.
+    healthcheck:
+      # pg_isready vérifie que le serveur accepte les connexions.
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      # Vérification toutes les 5 secondes...
+      interval: 5s
+      # ... avec 3 secondes maximum par essai...
+      timeout: 3s
+      # ... et 20 essais avant de déclarer le conteneur en échec.
+      retries: 20
+
+  # --- Service 2 : Odoo -------------------------------------------------------
+  odoo:
+    # Image officielle Odoo 19 Community (gratuite, open source).
+    image: odoo:19.0
+    # Redémarrage automatique.
+    restart: unless-stopped
+    # Attendre que la base soit "healthy" (test ci-dessus) avant de démarrer.
+    depends_on:
+      db:
+        condition: service_healthy
+    # Port de la machine -> port du conteneur. Odoo écoute sur 8069.
+    ports:
+      - "${ODOO_PORT:-8069}:8069"
+    # Comment l'image Odoo trouve PostgreSQL (lu par son script de démarrage).
+    environment:
+      # Nom du service "db" ci-dessus = son adresse sur le réseau Docker.
+      HOST: db
+      # Utilisateur PostgreSQL.
+      USER: odoo
+      # Mot de passe PostgreSQL (même valeur que plus haut).
+      PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      # Fichiers d'Odoo (pièces jointes, sessions) : volume nommé persistant.
+      - odoo-data:/var/lib/odoo
+      # Notre fichier de configuration odoo.conf, en lecture seule.
+      - ./config:/etc/odoo:ro
+      # Nos modules à nous (infomat_config), en lecture seule.
+      - ./addons:/mnt/extra-addons:ro
+
+# Déclaration des volumes nommés utilisés plus haut.
+volumes:
+  db-data:
+  odoo-data:

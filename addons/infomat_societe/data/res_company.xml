@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================================
+     res_company.xml : la fiche de la société InfoMat Distribution.
+     On ne crée pas de nouvelle société : on MODIFIE la société principale créée
+     avec la base (identifiant externe base.main_company).
+     Toutes les coordonnées sont fictives (domaine .example réservé aux exemples).
+     =========================================================================== -->
+<odoo>
+    <!-- record = un enregistrement. id = son identifiant externe, model = sa table. -->
+    <record id="base.main_company" model="res.company">
+        <!-- Raison sociale. -->
+        <field name="name">InfoMat Distribution</field>
+        <!-- Adresse. -->
+        <field name="street">12 rue de la République</field>
+        <field name="zip">69002</field>
+        <field name="city">Lyon</field>
+        <!-- ref="base.fr" : on pointe vers l'enregistrement "France" livré par Odoo. -->
+        <field name="country_id" ref="base.fr"/>
+        <!-- Devise de la société : l'euro. -->
+        <field name="currency_id" ref="base.EUR"/>
+        <!-- Contact. -->
+        <field name="phone">+33 4 00 00 00 00</field>
+        <field name="email">contact@infomat-distribution.example</field>
+        <field name="website">https://infomat-distribution.example</field>
+        <!-- Numéro d'immatriculation (fictif). -->
+        <field name="company_registry">RCS Lyon 000 000 000</field>
+    </record>
+</odoo>

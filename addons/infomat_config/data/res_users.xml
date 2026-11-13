@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================================
+     res_users.xml : un utilisateur par métier, avec UNIQUEMENT les droits
+     dont il a besoin (principe du moindre privilège).
+     Mot de passe de démonstration commun : infomat2026 (base locale uniquement).
+     Dans Odoo 19, le champ des groupes d'un utilisateur s'appelle group_ids.
+     Command.link(id) AJOUTE un groupe sans retirer les groupes par défaut.
+     =========================================================================== -->
+<odoo>
+    <!-- L'administrateur (créé avec la base) travaille en français, heure de Paris. -->
+    <record id="base.user_admin" model="res.users">
+        <field name="lang">fr_FR</field>
+        <field name="tz">Europe/Paris</field>
+    </record>
+
+    <!-- Commerciale : crée les devis et les commandes clients (ses propres documents). -->
+    <record id="user_commerciale" model="res.users">
+        <field name="name">Claire Martin</field>
+        <field name="login">claire.martin@infomat-distribution.example</field>
+        <field name="email">claire.martin@infomat-distribution.example</field>
+        <field name="password">infomat2026</field>
+        <field name="lang">fr_FR</field>
+        <field name="tz">Europe/Paris</field>
+        <!-- Ventes : "Utilisateur : propres documents uniquement". -->
+        <field name="group_ids" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <!-- Acheteur : demandes de prix et commandes fournisseurs. -->
+    <record id="user_acheteur" model="res.users">
+        <field name="name">Karim Benali</field>
+        <field name="login">karim.benali@infomat-distribution.example</field>
+        <field name="email">karim.benali@infomat-distribution.example</field>
+        <field name="password">infomat2026</field>
+        <field name="lang">fr_FR</field>
+        <field name="tz">Europe/Paris</field>
+        <!-- Achats : "Utilisateur". -->
+        <field name="group_ids" eval="[Command.link(ref('purchase.group_purchase_user'))]"/>
+    </record>
+
+    <!-- Magasinière : réceptions et livraisons dans l'entrepôt. -->
+    <record id="user_magasiniere" model="res.users">
+        <field name="name">Julie Petit</field>
+        <field name="login">julie.petit@infomat-distribution.example</field>
+        <field name="email">julie.petit@infomat-distribution.example</field>
+        <field name="password">infomat2026</field>
+        <field name="lang">fr_FR</field>
+        <field name="tz">Europe/Paris</field>
+        <!-- Inventaire : "Utilisateur". -->
+        <field name="group_ids" eval="[Command.link(ref('stock.group_stock_user'))]"/>
+    </record>
+
+    <!-- Comptable : factures clients et fournisseurs, paiements. -->
+    <record id="user_comptable" model="res.users">
+        <field name="name">Thomas Leroy</field>
+        <field name="login">thomas.leroy@infomat-distribution.example</field>
+        <field name="email">thomas.leroy@infomat-distribution.example</field>
+        <field name="password">infomat2026</field>
+        <field name="lang">fr_FR</field>
+        <field name="tz">Europe/Paris</field>
+        <!-- Facturation : "Facturation" (factures et paiements, sans les réglages). -->
+        <field name="group_ids" eval="[Command.link(ref('account.group_account_invoice'))]"/>
+    </record>
+</odoo>

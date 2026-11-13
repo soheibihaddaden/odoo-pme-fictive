@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================================
+     stock_warehouse.xml : l'entrepôt de la PME.
+     On renomme l'entrepôt créé par le module Inventaire (stock.warehouse0).
+     Le code court sert de préfixe aux documents : LYON/IN/00001 (réception),
+     LYON/OUT/00001 (livraison), LYON/Stock (emplacement).
+     =========================================================================== -->
+<odoo>
+    <record id="stock.warehouse0" model="stock.warehouse">
+        <!-- Nom complet. -->
+        <field name="name">Entrepôt de Lyon</field>
+        <!-- Code court (5 caractères maximum). -->
+        <field name="code">LYON</field>
+    </record>
+</odoo>

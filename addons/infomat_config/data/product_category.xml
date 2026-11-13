@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================================
+     product_category.xml : les catégories de produits de la PME.
+     Elles servent à ranger le catalogue et à faire des rapports par famille.
+     =========================================================================== -->
+<odoo>
+    <!-- Catégorie mère : tout le matériel vendu par InfoMat. -->
+    <record id="categ_materiel" model="product.category">
+        <field name="name">Matériel informatique</field>
+    </record>
+
+    <!-- Sous-catégories : parent_id pointe vers la catégorie mère ci-dessus. -->
+    <record id="categ_portables" model="product.category">
+        <field name="name">Ordinateurs portables</field>
+        <field name="parent_id" ref="categ_materiel"/>
+    </record>
+
+    <record id="categ_fixes" model="product.category">
+        <field name="name">Ordinateurs fixes</field>
+        <field name="parent_id" ref="categ_materiel"/>
+    </record>
+
+    <record id="categ_ecrans" model="product.category">
+        <field name="name">Écrans</field>
+        <field name="parent_id" ref="categ_materiel"/>
+    </record>
+
+    <record id="categ_peripheriques" model="product.category">
+        <field name="name">Périphériques</field>
+        <field name="parent_id" ref="categ_materiel"/>
+    </record>
+
+    <record id="categ_accessoires" model="product.category">
+        <field name="name">Accessoires</field>
+        <field name="parent_id" ref="categ_materiel"/>
+    </record>
+</odoo>

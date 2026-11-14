@@ -1,0 +1,7 @@
+# Bibliothèques Python des scripts (import CSV, circuit complet) et des tests.
+# requests : envoyer les requêtes HTTP à l'API JSON-2 d'Odoo.
+requests==2.34.2
+# python-dotenv : lire le fichier .env (URL, base, clé API).
+python-dotenv==1.2.4
+# pytest : lancer les tests.
+pytest==9.2.0

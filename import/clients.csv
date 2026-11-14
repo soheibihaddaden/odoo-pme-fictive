@@ -1,0 +1,9 @@
+id,name,is_company,street,zip,city,country_id,email,phone,customer_rank,property_payment_term_id/id
+client_durand,Cabinet Durand & Associés,True,15 rue Garibaldi,69003,Lyon,France,contact@cabinet-durand.example,+33 4 00 00 01 01,1,account.account_payment_term_30days
+client_pixelcode,Agence Pixel & Code,True,80 cours Émile Zola,69100,Villeurbanne,France,hello@pixel-code.example,+33 4 00 00 01 02,1,account.account_payment_term_30days
+client_morel,Transports Morel,True,2 rue de l'Industrie,69200,Vénissieux,France,compta@transports-morel.example,+33 4 00 00 01 03,1,account.account_payment_term_30days
+client_horizon,École de commerce Horizon,True,40 avenue Jean Jaurès,69007,Lyon,France,achats@ecole-horizon.example,+33 4 00 00 01 04,1,account.account_payment_term_30days
+client_pharmacie,Pharmacie du Parc,True,5 place du Parc,69300,Caluire-et-Cuire,France,contact@pharmacie-du-parc.example,+33 4 00 00 01 05,1,account.account_payment_term_immediate
+client_boisdesign,Atelier Bois & Design,True,18 rue des Artisans,69400,Villefranche-sur-Saône,France,atelier@bois-design.example,+33 4 00 00 01 06,1,account.account_payment_term_immediate
+client_brotteaux,Cabinet médical des Brotteaux,True,9 boulevard des Brotteaux,69006,Lyon,France,secretariat@cabinet-brotteaux.example,+33 4 00 00 01 07,1,account.account_payment_term_30days
+client_archilumiere,Studio Archi Lumière,True,22 rue Félix Poulat,38000,Grenoble,France,studio@archi-lumiere.example,+33 4 00 00 01 08,1,account.account_payment_term_30days

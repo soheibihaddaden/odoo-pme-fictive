@@ -1,0 +1,17 @@
+id,default_code,name,categ_id,type,is_storable,list_price,standard_price,invoice_policy,purchase_method
+produit_port_001,PORT-001,Dell Latitude 5440 14 pouces,Matériel informatique / Ordinateurs portables,consu,True,1190.00,890.00,delivery,receive
+produit_port_002,PORT-002,Lenovo ThinkPad T14 Gen 5,Matériel informatique / Ordinateurs portables,consu,True,1290.00,960.00,delivery,receive
+produit_port_003,PORT-003,HP EliteBook 840 G11,Matériel informatique / Ordinateurs portables,consu,True,1390.00,1040.00,delivery,receive
+produit_fixe_001,FIXE-001,Dell OptiPlex 7020 Tour,Matériel informatique / Ordinateurs fixes,consu,True,790.00,590.00,delivery,receive
+produit_fixe_002,FIXE-002,HP Pro Mini 400 G9,Matériel informatique / Ordinateurs fixes,consu,True,690.00,510.00,delivery,receive
+produit_ecr_001,ECR-001,Écran Dell P2423D 24 pouces,Matériel informatique / Écrans,consu,True,229.00,165.00,delivery,receive
+produit_ecr_002,ECR-002,Écran LG 27UP850 27 pouces 4K,Matériel informatique / Écrans,consu,True,449.00,330.00,delivery,receive
+produit_ecr_003,ECR-003,Écran iiyama ProLite 22 pouces,Matériel informatique / Écrans,consu,True,139.00,95.00,delivery,receive
+produit_per_001,PER-001,Clavier Logitech MX Keys,Matériel informatique / Périphériques,consu,True,119.00,82.00,delivery,receive
+produit_per_002,PER-002,Souris Logitech MX Master 3S,Matériel informatique / Périphériques,consu,True,109.00,75.00,delivery,receive
+produit_per_003,PER-003,Imprimante laser Brother HL-L2350DW,Matériel informatique / Périphériques,consu,True,149.00,105.00,delivery,receive
+produit_acc_001,ACC-001,Station d'accueil USB-C Dell WD19S,Matériel informatique / Accessoires,consu,True,219.00,160.00,delivery,receive
+produit_acc_002,ACC-002,Câble HDMI 2 mètres,Matériel informatique / Accessoires,consu,True,12.90,4.50,delivery,receive
+produit_acc_003,ACC-003,Sacoche pour portable 15 pouces,Matériel informatique / Accessoires,consu,True,39.00,22.00,delivery,receive
+produit_acc_004,ACC-004,Casque Jabra Evolve2 40,Matériel informatique / Accessoires,consu,True,99.00,68.00,delivery,receive
+produit_serv_001,SERV-001,Installation et paramétrage d'un poste,Matériel informatique,service,False,89.00,0.00,order,purchase

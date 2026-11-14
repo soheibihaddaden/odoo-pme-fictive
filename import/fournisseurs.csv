@@ -1,0 +1,4 @@
+id,name,is_company,street,zip,city,country_id,email,phone,supplier_rank,property_supplier_payment_term_id/id
+fournisseur_techdistrib,TechDistrib Europe,True,45 avenue des Grossistes,75012,Paris,France,commandes@techdistrib.example,+33 1 00 00 00 01,1,account.account_payment_term_30days
+fournisseur_ecranpro,ÉcranPro Fournitures,True,8 rue des Écrans,59000,Lille,France,ventes@ecranpro.example,+33 3 00 00 00 02,1,account.account_payment_term_30days
+fournisseur_accessoires,Accessoires Plus,True,3 quai des Accessoires,44000,Nantes,France,pro@accessoires-plus.example,+33 2 00 00 00 03,1,account.account_payment_term_immediate

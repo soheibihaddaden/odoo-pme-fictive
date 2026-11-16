@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================================
+     res_company_parametres.xml : réglages de la société liés aux applications.
+     (La fiche d'identité, elle, est dans le module infomat_societe.)
+     =========================================================================== -->
+<odoo>
+    <record id="base.main_company" model="res.company">
+        <!-- Pas de SMS de confirmation au client à chaque livraison :
+             c'est un service payant (crédits IAP) dont la PME n'a pas besoin.
+             Équivalent de : Inventaire > Configuration > Paramètres >
+             "Confirmation par SMS" décoché. -->
+        <field name="stock_text_confirmation" eval="False"/>
+        <!-- Odoo ne reposera pas la question "Envoyer un SMS ?" à la 1re livraison. -->
+        <field name="has_received_warning_stock_sms" eval="True"/>
+    </record>
+</odoo>

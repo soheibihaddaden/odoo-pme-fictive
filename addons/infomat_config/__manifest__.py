@@ -36,6 +36,9 @@ catégories de produits, entrepôt et utilisateurs par métier.
         'stock',
         # Facturation : factures clients, factures fournisseurs, paiements.
         'account',
+        # SMS de confirmation de livraison (installé d'office avec Inventaire) :
+        # on en dépend pour que NOTRE réglage (désactivé) passe après le sien.
+        'stock_sms',
     ],
     # Fichiers de données chargés à l'installation, DANS CET ORDRE.
     'data': [
@@ -45,6 +48,8 @@ catégories de produits, entrepôt et utilisateurs par métier.
         'data/stock_warehouse.xml',
         # 3. Les utilisateurs et leurs droits.
         'data/res_users.xml',
+        # 4. Les réglages de la société (SMS de livraison désactivés).
+        'data/res_company_parametres.xml',
     ],
     # Le module peut être installé.
     'installable': True,

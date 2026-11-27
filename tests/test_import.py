@@ -18,9 +18,18 @@ def test_import_ne_cree_pas_de_doublons(odoo):
     # Même nombre après : les identifiants externes ont évité les doublons.
     apres = odoo.call("product.template", "search_count", domain=[("default_code", "!=", False)])
     assert apres == avant
-    # Et il y a autant de produits que de lignes dans le CSV.
-    _, lignes = lire_csv(RACINE / "import" / "produits.csv")
-    assert apres == len(lignes)
+    # Et chaque ligne du CSV correspond à exactement un produit, retrouvé par son identifiant
+    # externe (colonne "id", enregistrée par Odoo dans le module "__import__"). On ne compte
+    # pas tous les produits de la base : une reprise de données (projet odoo-migration-excel)
+    # peut en avoir ajouté d'autres.
+    colonnes, lignes = lire_csv(RACINE / "import" / "produits.csv")
+    noms = [ligne[colonnes.index("id")] for ligne in lignes]
+    externes = odoo.search_read(
+        "ir.model.data",
+        [("module", "=", "__import__"), ("model", "=", "product.template"), ("name", "in", noms)],
+        ["name"],
+    )
+    assert sorted(e["name"] for e in externes) == sorted(noms)
 
 
 def test_produit_importe_correctement(odoo):
